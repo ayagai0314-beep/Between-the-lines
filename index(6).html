@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between the Lines — 言葉の余白に、あなたを知る。</title>
+<style>
+:root{--paper:#101827;--paper2:#1a2940;--ink:#e8e4d9;--muted:#a7adba;--line:#40516a;--blue:#263b59;--gold:#d4b878;--white:#18243a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#263a59 0%,#141f32 42%,#0d1523 100%);color:var(--ink);font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;line-height:1.75;background-attachment:fixed}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:0 22px}
+header{border-bottom:1px solid #53627a;background:#101a2bdc;position:sticky;top:0;backdrop-filter:blur(10px);z-index:5}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:19px;letter-spacing:.12em}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);margin-top:-5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.ghost{border:0;background:transparent;color:var(--ink);padding:8px 12px;font-size:13px}
+nav button:hover,.ghost:hover{background:var(--paper2)}.hero{position:relative;isolation:isolate;overflow:hidden;padding:88px 0 72px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#314968 0%,#1b2b43 48%,#111b2b 100%)}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold)}h1{font-size:clamp(34px,6vw,62px);font-weight:400;letter-spacing:.06em;line-height:1.25;margin:18px 0}
+.lead{color:#d0d4dc;font-size:15px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:1px solid var(--blue);background:var(--blue);color:white;padding:11px 22px;letter-spacing:.08em}.btn.secondary{background:transparent;color:var(--blue)}.btn.small{padding:7px 13px;font-size:13px}.btn:hover{opacity:.86}
+main{padding:44px 0 80px}.section{margin:0 auto 42px;max-width:850px}.section-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}.section-head small{color:var(--gold);letter-spacing:.2em}.section-head h2{font-weight:400;font-size:25px;margin:2px 0}
+.panel{background:#18253a;border:1px solid var(--line);padding:25px;box-shadow:0 12px 34px #050a13aa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#18253a;border:1px solid var(--line);padding:20px;min-height:145px}.card h3{font-weight:400;margin:0 0 8px}.card p{color:var(--muted);font-size:13px;margin:0}
+label{display:block;font-size:13px;margin:13px 0 5px;color:#c8ced8}input,textarea,select{width:100%;border:1px solid var(--line);background:#101a2b;padding:10px;color:var(--ink);outline:none}textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hint{font-size:12px;color:var(--muted)}.book{border:1px solid var(--line);background:#18253a;padding:22px;position:relative;overflow:hidden}.book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
+.book h3{font-weight:400;margin:0 0 5px}.book .meta{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.book[data-cover="orion"]{background:radial-gradient(ellipse at 85% 10%,#344b70 0%,#17263e 42%,#101a2b 100%);color:#f0eee8;border-color:#657b9c}
+.book[data-cover="nebula"]{background:radial-gradient(ellipse at 15% 15%,#66527e 0%,#342d55 42%,#1c203c 100%);color:#f5edf8;border-color:#8e79a9}
+.book[data-cover="moonlight"]{background:radial-gradient(ellipse at 80% 0%,#60758a 0%,#34485e 45%,#202f43 100%);color:#f0f5f8;border-color:#8ea6b8}
+.book[data-cover="amber"]{background:radial-gradient(ellipse at 85% 10%,#806744 0%,#453b36 43%,#242832 100%);color:#fff1d5;border-color:#b89a66}
+.book[data-cover] .meta{color:inherit;opacity:.72}.book[data-cover] .tag{border-color:currentColor;color:inherit;opacity:.8}
+.tag{display:inline-block;border:1px solid var(--line);padding:2px 8px;font-size:11px;color:var(--muted);margin:8px 5px 0 0}
+.hidden{display:none!important}.notice{padding:12px 15px;background:#24334a;border-left:3px solid var(--gold);font-size:12px;color:#d0d4dc;margin:16px 0}
+.question{border-top:1px solid var(--line);padding:10px 0 14px}.question-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.question-head label{margin:0 0 5px}.remove{border:0;background:transparent;color:#e0a39a;font-size:12px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:11px;text-align:center;background:#0d1523}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d4b878;color:#142033;padding:10px 18px;font-size:13px;display:none;z-index:10;max-width:90%;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero:before{background-image:radial-gradient(1.5px 1.5px at 12% 24%,#f4e7c5 98%,transparent),radial-gradient(1px 1px at 22% 72%,#d9e4f5 98%,transparent),radial-gradient(2px 2px at 78% 25%,#f4e7c5 98%,transparent),radial-gradient(1px 1px at 88% 66%,#d9e4f5 98%,transparent),radial-gradient(1px 1px at 61% 13%,#f4e7c5 98%,transparent),radial-gradient(1px 1px at 39% 82%,#d9e4f5 98%,transparent),radial-gradient(1px 1px at 6% 58%,#f4e7c5 98%,transparent);opacity:.9}
+.hero:after{background:linear-gradient(28deg,transparent 19.8%,#d4b87855 20%,transparent 20.2%) 8% 12%/34% 68% no-repeat,linear-gradient(148deg,transparent 49.8%,#d4b87844 50%,transparent 50.2%) 64% 7%/30% 72% no-repeat,radial-gradient(ellipse at center,transparent 45%,#0b142266 100%)}
+.eyebrow{color:#e0c98e}h1{color:#f3eee2;text-shadow:0 0 28px #d4b87833}.section-head{border-bottom-color:#40516a}.section-head small{color:#d4b878}.section-head h2,.card h3,.book h3{color:#eee9de}.card p,.hint{color:#aeb7c5}.tag{border-color:#53627a;color:#c4cbd5}nav button,.ghost{color:#e8e4d9}nav button:hover,.ghost:hover{background:#26364c}.btn{border-color:#c2a76b;background:#c2a76b;color:#142033}.btn.secondary{background:transparent;color:#e8d7ad;border-color:#c2a76b}.question{border-top-color:#40516a}
+.status{font-size:12px;color:#d4b878}.stack>*+*{margin-top:10px}.request{border-top:1px solid var(--line);padding:14px 0}.request:first-child{border-top:0}.inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.avatar-settings{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.avatar-preview{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#263b59;display:flex;align-items:center;justify-content:center;color:#e8d7ad;font-size:26px;overflow:hidden;flex:0 0 auto}
+.avatar-controls{flex:1;min-width:220px}.avatar-controls input[type=file]{margin:6px 0 10px;padding:8px;font-size:12px}
+@media(max-width:650px){.nav{height:auto;padding:12px 0;align-items:flex-start;flex-direction:column}nav{width:100%;justify-content:space-between}nav button{padding:7px 5px}.hero{padding:55px 0 45px}.row{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">BETWEEN THE LINES<small>言葉の余白に、あなたを知る。</small></div>
+<nav id="mainNav" class="hidden"><button onclick="show('home')">HOME</button><button onclick="show('editor')">MY BOOK</button><button onclick="show('exchange')">EXCHANGE</button><button onclick="show('library')">LIBRARY</button><button onclick="signOut()">ログアウト</button></nav></div></header>
+
+<section id="auth" class="page"><main class="wrap"><div class="section">
+<div class="section-head"><small>WELCOME / ACCOUNT</small><h2>あなたの書架へ。</h2><p class="hint">メールアドレスとパスワードで登録・ログインできます。</p></div>
+<div class="panel"><div id="authMessage" class="hint">アカウントを作成するか、ログインしてください。</div>
+<div id="loginPanel">
+<label for="email">メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="メールアドレス">
+<label for="password">パスワード</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="8文字以上">
+<div class="actions" style="justify-content:flex-start"><button class="btn" onclick="signIn()">ログイン</button><button class="btn secondary" onclick="signUp()">新規登録</button></div>
+<div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="ghost" type="button" onclick="showResetForm()">パスワードを忘れた場合</button></div>
+</div>
+<div id="resetRequestPanel" class="hidden">
+<p class="hint">登録したメールアドレスに、パスワード再設定用のリンクを送信します。</p>
+<label for="resetEmail">メールアドレス</label><input id="resetEmail" type="email" autocomplete="email" placeholder="登録したメールアドレス">
+<div class="inline-actions"><button class="btn" onclick="sendPasswordReset()">再設定メールを送信</button><button class="btn secondary" onclick="showLoginForm()">戻る</button></div>
+</div>
+<div id="newPasswordPanel" class="hidden">
+<p class="hint">新しいパスワードを設定してください。8文字以上にしてください。</p>
+<label for="newPassword">新しいパスワード</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8文字以上">
+<label for="confirmNewPassword">新しいパスワード（確認）</label><input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="もう一度入力">
+<div class="inline-actions"><button class="btn" onclick="saveNewPassword()">新しいパスワードを保存</button></div>
+</div>
+<div class="notice">登録確認メールが届く場合があります。個人情報や、他サービスと同じパスワードは入力しないでください。プロフィールには本名・住所・学校名・電話番号・SNSのログイン情報などを書かないでください。</div>
+</div></div></main></section>
+
+<section id="home" class="page hidden"><div class="hero"><div class="wrap"><div class="eyebrow">✧ CELESTIAL ATLAS · A BOOK OF YOUR STORY ✧</div><h1>Every person<br>has a story.</h1><p class="lead">ひとりひとりに、それぞれの物語がある。<br>言葉を綴り、誰かと交換し、新しい一頁を残す。</p><div class="actions"><button class="btn" onclick="show('editor')">プロフィール帳を綴る</button><button class="btn secondary" onclick="show('exchange')">交換する</button></div></div></div>
+<main class="wrap"><div class="section"><div class="section-head"><small>THE CONCEPT</small><h2>言葉を交わす、小さな書架。</h2></div><div class="grid"><div class="card"><h3>01 — WRITE</h3><p>好きなもの、考え方、何気ない日常。自分だけの一冊を綴ります。</p></div><div class="card"><h3>02 — EXCHANGE</h3><p>招待コードを使って相手を探し、双方の承認で交換します。</p></div><div class="card"><h3>03 — KEEP</h3><p>交換した一冊は、あなたの書架に保管されます。</p></div></div>
+<div class="notice">交換は相互承認制です。交換コードは知っている相手との交換にだけ使ってください。</div>
+<div class="panel"><div class="row"><div><div class="hint">あなたの表示名</div><strong id="homeName">—</strong></div><div><div class="hint">あなたの交換コード</div><strong id="myCode">読み込み中</strong></div></div>
+<div class="avatar-settings"><img id="homeAvatar" class="avatar-preview hidden" alt="プロフィールアイコン"><div id="avatarPlaceholder" class="avatar-preview" aria-hidden="true">✧</div><div class="avatar-controls"><strong>プロフィールアイコン</strong><p class="hint">自分の画像を設定できます。JPEG・PNG・WebP、2MB以下。</p><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><div class="inline-actions"><button class="btn small" type="button" onclick="uploadAvatar()">画像を設定</button><button class="btn small secondary" type="button" onclick="removeAvatar()">画像を削除</button></div></div></div>
+<div class="notice">アイコン画像は公開URLで表示されます。個人を特定できる写真や、他人の許可なく撮影・使用した画像は設定しないでください。</div>
+<div class="inline-actions"><button class="btn small secondary" onclick="copyCode()">コードをコピー</button><button class="btn small secondary" onclick="show('editor')">プロフィールを編集</button></div></div>
+</div></main></section>
+
+<section id="editor" class="page hidden"><main class="wrap"><div class="section"><div class="section-head"><small>MY BOOK / WRITE</small><h2>あなたについて、綴る。</h2><p class="hint">質問は自由に追加・編集・削除できます。回答も任意です。</p></div>
+<div class="panel"><div class="row"><div><label for="name">表示名</label><input id="name" maxlength="20" placeholder="呼ばれたい名前"><button class="btn small secondary" type="button" style="margin-top:8px" onclick="saveDisplayName()">表示名を保存</button></div><div><label for="cover">表紙の色調</label><select id="cover"><option value="orion">オリオンの深夜</option><option value="nebula">星雲の薄明</option><option value="moonlight">月光の銀砂</option><option value="amber">琥珀星の余光</option></select></div></div>
+<div class="section-head" style="margin-top:28px"><small>YOUR QUESTIONS</small><h2 style="font-size:20px">問いを綴る。</h2><p class="hint">最初から用意された質問を使うことも、自分だけの質問を作ることもできます。</p></div>
+<div id="questions"></div>
+<div class="row" style="align-items:end"><div><label for="newQuestion">追加したい質問</label><input id="newQuestion" maxlength="100" placeholder="例：最近心に残った景色は？"></div><div><button class="btn secondary" type="button" onclick="addQuestion()">質問を追加</button></div></div>
+<div class="notice">安全のため、本名・住所・学校名・電話番号・SNSのログイン情報など、個人を特定できる情報は記入しないでください。</div>
+<button class="btn" onclick="saveBook()">この一冊を保存</button> <button class="btn secondary" onclick="previewBook()">プレビュー</button>
+</div><div id="preview" class="book hidden" style="margin-top:20px"><div class="meta">✧ PERSONAL CONSTELLATION ✧</div><h3 id="pname"></h3><div id="pbody"></div></div></div></main></section>
+
+<section id="exchange" class="page hidden"><main class="wrap"><div class="section"><div class="section-head"><small>EXCHANGE / INVITATION</small><h2>一冊を、誰かへ。</h2></div>
+<div class="panel"><h3 style="font-weight:400">交換コードで相手を探す</h3><p class="hint">相手のコードを入力して申請します。相手が承認するまではプロフィール帳は共有されません。</p>
+<label for="invite">相手の交換コード</label><input id="invite" maxlength="12" placeholder="相手から受け取ったコード" autocapitalize="characters">
+<button class="btn" onclick="findAndRequest()">相手を確認して申請</button>
+<div id="exchangeResult" class="hint" style="margin-top:14px"></div>
+<div class="section-head" style="margin-top:28px"><small>REQUESTS</small><h2 style="font-size:20px">交換申請</h2></div><div id="requests" class="hint">読み込み中</div>
+</div></div></main></section>
+
+<section id="library" class="page hidden"><main class="wrap"><div class="section"><div class="section-head"><small>MY LIBRARY / COLLECTION</small><h2>あなたの書架。</h2></div><div class="panel"><div id="libstatus" class="hint">読み込み中</div><div id="mybook"></div></div></div></main></section>
+<footer><div class="wrap">BETWEEN THE LINES · A PLACE TO EXCHANGE STORIES<br>Celestial edition</div></footer><div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Supabase public client settings. Publishable keys are intended for browser use.
+   Never put a Secret key or service_role key in this file. */
+const SUPABASE_URL = "https://ezkgklrelhwxwrscdozz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fRYU0QoyzQ9O8UidyuYPdw_9q9F9oRz";
+const RESET_REDIRECT_URL = "https://friendly-lolly-01dba7.netlify.app/";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const defaultQuestions=["好きなものは？","大切にしている価値観は？","最近気になっていることは？","好きな言葉は？","相手に聞いてみたいことは？","最後にひとこと"];
+let questions=[], currentUser=null, profile=null, libraryCache=[], passwordRecoveryMode=false;
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.style.display='none',2800);}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);if(id==='library')renderLibrary();if(id==='exchange')loadRequests();}
+function setAuthMessage(s){document.getElementById('authMessage').textContent=s;}
+function busyAuth(b){document.querySelectorAll('#auth button').forEach(x=>x.disabled=b);}
+function showLoginForm(){
+ document.getElementById('loginPanel').classList.remove('hidden');
+ document.getElementById('resetRequestPanel').classList.add('hidden');
+ document.getElementById('newPasswordPanel').classList.add('hidden');
+ setAuthMessage('メールアドレスとパスワードでログインしてください。');
+}
+function showResetForm(){
+ document.getElementById('loginPanel').classList.add('hidden');
+ document.getElementById('resetRequestPanel').classList.remove('hidden');
+ document.getElementById('newPasswordPanel').classList.add('hidden');
+ const email=document.getElementById('email').value.trim();
+ if(email)document.getElementById('resetEmail').value=email;
+ setAuthMessage('登録したメールアドレスを入力してください。');
+}
+async function sendPasswordReset(){
+ const email=document.getElementById('resetEmail').value.trim();
+ if(!email){setAuthMessage('登録したメールアドレスを入力してください。');return;}
+ busyAuth(true);
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:RESET_REDIRECT_URL});
+ busyAuth(false);
+ if(error){setAuthMessage('再設定メールを送信できませんでした：'+error.message);return;}
+ setAuthMessage('再設定メールの送信を受け付けました。メールが届いたらリンクを開き、新しいパスワードを設定してください。迷惑メールフォルダも確認してください。');
+}
+function showNewPasswordForm(){
+ document.getElementById('loginPanel').classList.add('hidden');
+ document.getElementById('resetRequestPanel').classList.add('hidden');
+ document.getElementById('newPasswordPanel').classList.remove('hidden');
+ setAuthMessage('メールの確認ができました。新しいパスワードを設定してください。');
+ show('auth');
+}
+async function saveNewPassword(){
+ const password=document.getElementById('newPassword').value;
+ const confirmPassword=document.getElementById('confirmNewPassword').value;
+ if(password.length<8){setAuthMessage('新しいパスワードは8文字以上にしてください。');return;}
+ if(password!==confirmPassword){setAuthMessage('2つのパスワードが一致しません。');return;}
+ busyAuth(true);
+ const {error}=await db.auth.updateUser({password});
+ busyAuth(false);
+ if(error){setAuthMessage('パスワードを更新できませんでした：'+error.message);return;}
+ document.getElementById('newPassword').value='';
+ document.getElementById('confirmNewPassword').value='';
+ passwordRecoveryMode=false;
+ history.replaceState(null,document.title,location.pathname+location.search);
+ setAuthMessage('パスワードを更新しました。ログイン状態を確認しています。');
+ await enterApp();
+ toast('パスワードを更新しました。');
+}
+async function signUp(){
+ const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+ if(!email||password.length<8){setAuthMessage('メールアドレスと8文字以上のパスワードを入力してください。');return;}
+ busyAuth(true);
+ const {error}=await db.auth.signUp({email,password});
+ busyAuth(false);
+ if(error){setAuthMessage('登録できませんでした：'+error.message);return;}
+ setAuthMessage('登録処理を受け付けました。確認メールが届いた場合は、メール内のリンクを開いてからログインしてください。');
+}
+async function signIn(){
+ const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+ if(!email||!password){setAuthMessage('メールアドレスとパスワードを入力してください。');return;}
+ busyAuth(true);
+ const {error}=await db.auth.signInWithPassword({email,password});
+ busyAuth(false);
+ if(error){setAuthMessage('ログインできませんでした：'+error.message);return;}
+ await enterApp();
+}
+async function signOut(){await db.auth.signOut();currentUser=null;profile=null;document.getElementById('mainNav').classList.add('hidden');show('auth');showLoginForm();setAuthMessage('ログアウトしました。');}
+async function enterApp(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){show('auth');return;}
+ currentUser=user;
+ document.getElementById('mainNav').classList.remove('hidden');
+ show('home');
+ await loadProfile();
+ await loadMyBook();
+}
+async function loadProfile(){
+ const {data,error}=await db.from('profiles').select('user_id,exchange_code,display_name,theme,avatar_path').eq('user_id',currentUser.id).maybeSingle();
+ if(error){toast('プロフィールを読み込めません：'+error.message);return;}
+ profile=data;
+ document.getElementById('homeName').textContent=profile?.display_name||'未設定';
+ document.getElementById('myCode').textContent=profile?.exchange_code||'未発行';
+ document.getElementById('name').value=profile?.display_name||'';
+ document.getElementById('cover').value=profile?.theme||'orion';
+ renderAvatar();
+}
+function renderAvatar(){
+ const img=document.getElementById('homeAvatar'),placeholder=document.getElementById('avatarPlaceholder');
+ if(profile?.avatar_path){
+  const {data}=db.storage.from('avatars').getPublicUrl(profile.avatar_path);
+  img.src=data.publicUrl;img.classList.remove('hidden');placeholder.classList.add('hidden');
+ }else{img.removeAttribute('src');img.classList.add('hidden');placeholder.classList.remove('hidden');}
+}
+async function uploadAvatar(){
+ if(!currentUser){toast('先にログインしてください。');return;}
+ const input=document.getElementById('avatarFile'),file=input.files?.[0];
+ if(!file){toast('画像を選択してください。');return;}
+ const allowed=['image/jpeg','image/png','image/webp'];
+ if(!allowed.includes(file.type)){toast('JPEG・PNG・WebP画像を選択してください。');return;}
+ if(file.size>2*1024*1024){toast('画像は2MB以下にしてください。');return;}
+ const ext={ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];
+ const path=currentUser.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+ext;
+ const {error:uploadError}=await db.storage.from('avatars').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+ if(uploadError){toast('画像をアップロードできません：'+uploadError.message);return;}
+ const oldPath=profile?.avatar_path||null;
+ const {data,error}=await db.from('profiles').update({avatar_path:path}).eq('user_id',currentUser.id).select('avatar_path').maybeSingle();
+ if(error||!data){await db.storage.from('avatars').remove([path]);toast('プロフィールに画像を保存できません：'+(error?.message||'更新できませんでした'));return;}
+ profile.avatar_path=path;renderAvatar();input.value='';
+ if(oldPath)await db.storage.from('avatars').remove([oldPath]);
+ toast('プロフィールアイコンを設定しました。');
+}
+async function removeAvatar(){
+ if(!currentUser||!profile?.avatar_path){toast('削除するアイコンはありません。');return;}
+ const oldPath=profile.avatar_path;
+ const {error}=await db.from('profiles').update({avatar_path:null}).eq('user_id',currentUser.id);
+ if(error){toast('アイコンを削除できません：'+error.message);return;}
+ profile.avatar_path=null;renderAvatar();
+ const {error:removeError}=await db.storage.from('avatars').remove([oldPath]);
+ if(removeError)toast('表示は削除しましたが、画像ファイルの削除に失敗しました：'+removeError.message);
+ else toast('プロフィールアイコンを削除しました。');
+}
+async function copyCode(){if(!profile?.exchange_code){toast('交換コードがまだありません。');return;}try{await navigator.clipboard.writeText(profile.exchange_code);toast('交換コードをコピーしました。');}catch(e){toast('コピーできません。コードを長押ししてコピーしてください。');}}
+function renderQuestions(){
+ const root=document.getElementById('questions');root.innerHTML='';
+ questions.forEach((q,i)=>{
+  const wrap=document.createElement('div');wrap.className='question';
+  const head=document.createElement('div');head.className='question-head';
+  const label=document.createElement('label');label.textContent=q.label;head.appendChild(label);
+  const del=document.createElement('button');del.className='remove';del.type='button';del.textContent='この質問を削除';del.onclick=()=>{questions.splice(i,1);renderQuestions();};head.appendChild(del);
+  const area=document.createElement('textarea');area.maxLength=1000;area.placeholder='自由に回答してください';area.value=q.answer||'';area.setAttribute('aria-label',q.label);area.oninput=()=>q.answer=area.value;
+  wrap.append(head,area);root.appendChild(wrap);
+ });
+}
+function addQuestion(){
+ const input=document.getElementById('newQuestion'),label=input.value.trim();
+ if(!label){toast('質問文を入力してください。');return;}
+ if(questions.length>=10){toast('質問は最大10項目です。');return;}
+ if(questions.some(q=>q.label===label)){toast('同じ質問がすでにあります。');return;}
+ questions.push({label,answer:''});input.value='';renderQuestions();
+}
+function data(){return {name:document.getElementById('name').value.trim(),cover:document.getElementById('cover').value,questions:questions.map(q=>({id:q.id,label:q.label,answer:q.answer||''}))};}
+async function saveDisplayName(){
+ if(!currentUser){toast('先にログインしてください。');return;}
+ const name=document.getElementById('name').value.trim();
+ if(!name){toast('表示名を入力してください。');return;}
+ if(name.length>20){toast('表示名は20文字以内です。');return;}
+ const {error}=await db.rpc('update_my_profile',{p_display_name:name,p_theme:profile?.theme||'orion'});
+ if(error){toast('表示名を保存できません：'+error.message);return;}
+ await loadProfile();toast('表示名を保存しました。');
+}
+async function saveBook(){
+ if(!currentUser){toast('先にログインしてください。');return;}
+ const d=data();if(!d.name){toast('表示名を入力してください。');return;}
+ if(d.name.length>20){toast('表示名は20文字以内です。');return;}
+ if(d.questions.length>10){toast('質問は最大10項目です。');return;}
+ const {error:profileError}=await db.rpc('update_my_profile',{p_display_name:d.name,p_theme:d.cover});
+ if(profileError){toast('プロフィール保存エラー：'+profileError.message);return;}
+ const keptIds=d.questions.filter(q=>q.id).map(q=>q.id);
+ const {data:storedRows,error:readError}=await db.from('book_items').select('id').eq('user_id',currentUser.id);
+ if(readError){toast('保存済み質問の確認に失敗しました：'+readError.message);return;}
+ for(const stored of (storedRows||[])){
+  if(!keptIds.includes(stored.id)){
+   const {error}=await db.rpc('delete_book_item',{p_id:stored.id});
+   if(error){toast('質問の削除に失敗しました：'+error.message);return;}
+  }
+ }
+ for(let i=0;i<d.questions.length;i++){
+  const q=d.questions[i];
+  if(q.id){
+   const {error}=await db.rpc('update_book_item',{p_id:q.id,p_question:q.label,p_answer:q.answer||'',p_sort_order:i});
+   if(error){toast('質問の更新に失敗しました：'+error.message);return;}
+  }else{
+   const {error}=await db.rpc('add_book_item',{p_question:q.label,p_answer:q.answer||''});
+   if(error){toast('質問の追加に失敗しました：'+error.message);return;}
+  }
+ }
+ await loadProfile();await loadMyBook();toast('プロフィール帳をオンラインに保存しました。');renderPreviewFrom(d);
+}
+function renderPreviewFrom(d){
+ document.getElementById('pname').textContent=d.name||'名前のない一冊';
+ const body=document.getElementById('pbody');body.innerHTML='';
+ d.questions.filter(q=>q.answer.trim()).forEach(q=>{const p=document.createElement('p'),b=document.createElement('b'),a=document.createElement('div');b.textContent=q.label;a.textContent=q.answer;a.style.whiteSpace='pre-wrap';p.append(b,a);body.appendChild(p);});
+ const preview=document.getElementById('preview');preview.dataset.cover=d.cover||'orion';preview.classList.remove('hidden');
+}
+function previewBook(){renderPreviewFrom(data());}
+async function loadMyBook(){
+ const {data,error}=await db.from('book_items').select('id,question,answer,sort_order').eq('user_id',currentUser.id).order('sort_order');
+ if(error){toast('プロフィール帳を読み込めません：'+error.message);questions=defaultQuestions.map(label=>({label,answer:''}));}
+ else if(data?.length)questions=data.map(x=>({id:x.id,label:x.question,answer:x.answer||''}));
+ else questions=defaultQuestions.map(label=>({label,answer:''}));
+ renderQuestions();
+}
+async function findAndRequest(){
+ const code=document.getElementById('invite').value.trim().toUpperCase(),out=document.getElementById('exchangeResult');
+ if(!code){out.textContent='交換コードを入力してください。';return;}
+ out.textContent='相手を確認しています…';
+ const {data,error}=await db.rpc('find_profile_by_exchange_code',{p_exchange_code:code});
+ if(error){out.textContent='検索機能の設定がまだ完了していないか、エラーが発生しました：'+error.message;return;}
+ const found=Array.isArray(data)?data[0]:data;
+ if(!found){out.textContent='該当する交換コードが見つかりませんでした。';return;}
+ const label=found.display_name||'相手';
+ if(!confirm(label+' さんに交換申請を送りますか？')){out.textContent='申請をキャンセルしました。';return;}
+ const {error:sendError}=await db.rpc('send_exchange_request',{p_recipient_id:found.user_id});
+ if(sendError){out.textContent='申請できませんでした：'+sendError.message;return;}
+ out.textContent=label+' さんへ交換申請を送りました。';document.getElementById('invite').value='';await loadRequests();
+}
+function normalizeRows(data){if(Array.isArray(data))return data;if(data&&Array.isArray(data.requests))return data.requests;if(data&&Array.isArray(data.items))return data.items;return [];}
+async function loadRequests(){
+ const root=document.getElementById('requests');root.textContent='読み込み中…';
+ const {data,error}=await db.rpc('get_exchange_requests');
+ if(error){root.textContent='申請を読み込めません：'+error.message;return;}
+ const rows=normalizeRows(data);if(!rows.length){root.textContent='現在、交換申請はありません。';return;}
+ root.innerHTML='';
+ rows.forEach(r=>{
+  const box=document.createElement('div');box.className='request';
+  const incoming=r.recipient_id===currentUser.id;
+  const who=incoming?(r.requester_name||'相手'):(r.recipient_name||'相手');
+  const state={pending:'承認待ち',accepted:'承認済み',rejected:'辞退',cancelled:'取消'}[r.status]||r.status;
+  const p=document.createElement('div');p.textContent=(incoming?'受信：':'送信：')+who+' ／ '+state;box.appendChild(p);
+  if(r.status==='pending'){
+   const actions=document.createElement('div');actions.className='inline-actions';
+   if(incoming){const yes=document.createElement('button');yes.className='btn small';yes.textContent='承認';yes.onclick=()=>decideRequest('accept_exchange_request',r.id);actions.appendChild(yes);const no=document.createElement('button');no.className='btn small secondary';no.textContent='辞退';no.onclick=()=>decideRequest('reject_exchange_request',r.id);actions.appendChild(no);}
+   else{const cancel=document.createElement('button');cancel.className='btn small secondary';cancel.textContent='申請を取り消す';cancel.onclick=()=>decideRequest('cancel_exchange_request',r.id);actions.appendChild(cancel);}
+   box.appendChild(actions);
+  }
+  root.appendChild(box);
+ });
+}
+async function decideRequest(fn,id){
+ const {error}=await db.rpc(fn,{p_request_id:id});
+ if(error){toast('処理できませんでした：'+error.message);return;}
+ toast('交換申請を更新しました。');await loadRequests();
+}
+async function renderLibrary(){
+ const el=document.getElementById('mybook'),status=document.getElementById('libstatus');
+ status.textContent='書架を読み込んでいます…';el.innerHTML='';
+ const {data,error}=await db.rpc('get_my_library');
+ if(error){status.textContent='書架を読み込めません：'+error.message;return;}
+ libraryCache=normalizeRows(data);
+ if(!libraryCache.length){status.textContent='まだ交換したプロフィール帳はありません。';return;}
+ status.textContent=libraryCache.length+' 冊を保存しています。';
+ libraryCache.forEach((entry,i)=>{
+  const name=entry.partner_name||entry.display_name||'交換相手';
+  const card=document.createElement('div');card.className='book';card.dataset.cover='orion';card.style.marginTop='14px';
+  const meta=document.createElement('div');meta.className='meta';meta.textContent='✧ EXCHANGED CONSTELLATION ✧';
+  const h=document.createElement('h3');h.textContent=name;
+  const tag=document.createElement('span');tag.className='tag';tag.textContent='交換済み';
+  const btn=document.createElement('button');btn.className='ghost';btn.textContent='この一冊を開く';btn.onclick=()=>openLibraryBook(entry);
+  card.append(meta,h,tag,btn);el.appendChild(card);
+ });
+}
+async function openLibraryBook(entry){
+ const id=entry.id||entry.library_entry_id;
+ if(!id){toast('書架の識別情報を取得できませんでした。');return;}
+ const {data,error}=await db.rpc('get_library_book',{p_entry_id:id});
+ if(error){toast('プロフィール帳を開けません：'+error.message);return;}
+ const rows=normalizeRows(data);
+ const wrap=document.createElement('div');wrap.className='panel';wrap.style.marginTop='18px';
+ const title=document.createElement('h3');title.textContent=entry.partner_name||entry.display_name||'交換したプロフィール帳';wrap.appendChild(title);
+ if(!rows.length){const p=document.createElement('p');p.className='hint';p.textContent='このプロフィール帳に表示できる回答はありません。';wrap.appendChild(p);}
+ rows.forEach(q=>{const p=document.createElement('p'),b=document.createElement('b'),a=document.createElement('div');b.textContent=q.question||'';a.textContent=q.answer||'';a.style.whiteSpace='pre-wrap';p.append(b,a);wrap.appendChild(p);});
+ const old=document.getElementById('openedBook');if(old)old.remove();wrap.id='openedBook';document.getElementById('mybook').appendChild(wrap);wrap.scrollIntoView({behavior:'smooth',block:'start'});
+}
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){passwordRecoveryMode=true;showNewPasswordForm();return;}
+ if(passwordRecoveryMode)return;
+ if(session?.user&&!currentUser){setTimeout(()=>enterApp(),0);}
+ else if(!session?.user&&currentUser){currentUser=null;profile=null;document.getElementById('mainNav').classList.add('hidden');show('auth');showLoginForm();}
+});
+(async function init(){
+ const isRecovery=location.hash.includes('type=recovery');
+ const {data:{session}}=await db.auth.getSession();
+ if(isRecovery){passwordRecoveryMode=true;showNewPasswordForm();return;}
+ if(session?.user)await enterApp();else show('auth');
+})();
+</script>
+</body></html>
